@@ -1,0 +1,12 @@
+<%= link_to "+ Show All", divisions_path() %>
+
+<h1><%= @division.name %></h1>
+<h2>Details</h2>
+<p>ID: <%= @division.id %></p>
+
+<h2>Teams</h2>
+<ul>
+<% @division.teams.each do |team| %>
+  <li><%= link_to team.name, team_path(team) %>
+<% end %>
+</ul>

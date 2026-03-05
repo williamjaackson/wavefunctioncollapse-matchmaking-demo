@@ -1,4 +1,12 @@
-<%= render "shared/resources_show", 
-    resource: @contact, 
-    subresource_title: "Teams", 
-    subresources: @contact.teams %>
+<%= link_to "+ Show All", contacts_path() %>
+
+<h1><%= @contact.name %></h1>
+<h2>Details</h2>
+<p>ID: <%= @contact.id %></p>
+
+<h2>Teams</h2>
+<ul>
+<% @contact.teams.each do |team| %>
+  <li><%= link_to team.name, team_path(team) %>
+<% end %>
+</ul>

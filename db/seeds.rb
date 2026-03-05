@@ -8,15 +8,33 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-
 team_data = [
-  "Red Heat", "Hump Day", "Fambam", "Beauty And The Beach",
-  "Spiker No Spiking", "Yilldonun", "Missing One", "Aces",
-  "Ace Ace Baby", "Sandy Cracks", "Level Up", "Volley Crue",
-  "Rookies N Relics", "19 (new Team)", "Just The Tip", "Jetts Benched",
-  "Block It Like It's Hot", "Underdogs", "Gettin Diggy Wid It", "Great Sets",
-  "Beached Bros", "Old Dig Pics", "Teen Titans", "Sandies",
-  "The Rocks", "Hammer Time"
+  { name: "Red Heat",                division: "4A" },
+  { name: "Hump Day",                division: "4A" },
+  { name: "Fambam",                  division: "4B" },
+  { name: "Beauty And The Beach",    division: "4B" },
+  { name: "Spiker No Spiking",       division: "4B" },
+  { name: "Yilldonun",               division: "4B" },
+  { name: "Missing One",             division: "4A" },
+  { name: "Aces",                    division: "4A" },
+  { name: "Ace Ace Baby",            division: "4B" },
+  { name: "Sandy Cracks",            division: "4B" },
+  { name: "Level Up",                division: "4C" },
+  { name: "Volley Crue",             division: "4C" },
+  { name: "Rookies N Relics",        division: "4C" },
+  { name: "19 (new Team)",           division: "4C" },
+  { name: "Just The Tip",            division: "4A" },
+  { name: "Jetts Benched",           division: "4A" },
+  { name: "Block It Like It's Hot",  division: "4B" },
+  { name: "Underdogs",               division: "4B" },
+  { name: "Gettin Diggy Wid It",     division: "4C" },
+  { name: "Great Sets",              division: "4C" },
+  { name: "Beached Bros",            division: "4A" },
+  { name: "Old Dig Pics",            division: "4A" },
+  { name: "Teen Titans",             division: "4C" },
+  { name: "Sandies",                 division: "4C" },
+  { name: "The Rocks",               division: "4B" },
+  { name: "Hammer Time",             division: "4B" },
 ]
 
 fake_names = [
@@ -49,13 +67,14 @@ fake_names = [
   "Ryder Lewis", "Ruby Robinson"
 ]
 
-name_pool = fake_names.shuffle
-
-team_data.each_with_index do |team_name, i|
-  team = Team.find_or_create_by!(name: team_name)
+team_data.each_with_index do |t, i|
+  division = Division.find_or_create_by!(name: t[:division])
+  team = Team.find_or_create_by!(name: t[:name]) do |rec|
+    rec.division = division
+  end
 
   4.times do |j|
-    contact = Contact.find_or_create_by!(name: name_pool[i * 4 + j])
+    contact = Contact.find_or_create_by!(name: fake_names[i * 4 + j])
     Player.find_or_create_by!(team: team, contact: contact)
   end
 end
