@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_05_022155) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_05_035829) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -24,6 +24,24 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_05_022155) do
     t.datetime "created_at", null: false
     t.string "name"
     t.datetime "updated_at", null: false
+  end
+
+  create_table "fixtures", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.date "date"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "pairings", force: :cascade do |t|
+    t.string "court"
+    t.datetime "created_at", null: false
+    t.bigint "fixture_id", null: false
+    t.bigint "team_a_id", null: false
+    t.bigint "team_b_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["fixture_id"], name: "index_pairings_on_fixture_id"
+    t.index ["team_a_id"], name: "index_pairings_on_team_a_id"
+    t.index ["team_b_id"], name: "index_pairings_on_team_b_id"
   end
 
   create_table "players", force: :cascade do |t|
@@ -43,6 +61,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_05_022155) do
     t.index ["division_id"], name: "index_teams_on_division_id"
   end
 
+  add_foreign_key "pairings", "fixtures"
+  add_foreign_key "pairings", "teams", column: "team_a_id"
+  add_foreign_key "pairings", "teams", column: "team_b_id"
   add_foreign_key "players", "contacts"
   add_foreign_key "players", "teams"
   add_foreign_key "teams", "divisions"
