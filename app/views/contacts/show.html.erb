@@ -1,2 +1,4 @@
-<h1><%= @contact.name %></h1>
-<h2>ID: #<%= @contact.id %></h2>
+<%= render "shared/resources_show", 
+    resource: @contact, 
+    subresource_title: "Teams", 
+    subresources: @contact.teams %>
