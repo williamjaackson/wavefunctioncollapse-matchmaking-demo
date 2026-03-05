@@ -43,6 +43,9 @@ gem "image_processing", "~> 1.2"
 # View Component is used to manage/test complex view logic
 gem "view_component"
 
+# Tailwind is used to style views inline
+gem "tailwindcss-rails"
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
