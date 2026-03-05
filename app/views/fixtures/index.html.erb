@@ -1,0 +1,9 @@
+<h1 class="text-3xl font-bold mb-2">Fixtures</h1>
+
+<ul>
+  <% @fixtures.each do |fixture| %>
+    <li class="text-blue-500 hover:text-blue-600 hover:underline w-fit"><%= link_to fixture.date, fixture_path(fixture) %></li>
+  <% end %>
+</ul>
+
+<%= button_to "Create Fixture", fixtures_path(), method: :post %>

@@ -1,0 +1,18 @@
+<h1>Fixture</h1>
+<p>Date: <%= @fixture.date %></p>
+
+<h2 class>Pairings</h2>
+<table>
+<thead>
+  <th class="border p-2">Teams</th>
+  <th class="border p-2">Division</th>
+</thead>
+<tbody>
+<% @fixture.pairings.each do |pairing| %>
+  <tr class="odd:bg-slate-200">
+    <td class="border p-2"><%= pairing.team_a.name %><br><%= pairing.team_b.name %></td>
+    <td class="border p-2 text-center"><%= pairing.team_a.division.name %></td>
+  </tr>
+<% end %>
+</tbody>
+</table>

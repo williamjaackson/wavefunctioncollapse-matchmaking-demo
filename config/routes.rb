@@ -15,4 +15,6 @@ Rails.application.routes.draw do
   resources :contacts, only: [:index, :show]
   resources :teams, only: [:index, :show]
   resources :divisions, only: [:index, :show]
+
+  resources :fixtures, only: [:index, :show, :create]
 end
