@@ -10,11 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_05_013307) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_05_022155) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "contacts", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "divisions", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name"
     t.datetime "updated_at", null: false
@@ -31,10 +37,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_05_013307) do
 
   create_table "teams", force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.bigint "division_id"
     t.string "name"
     t.datetime "updated_at", null: false
+    t.index ["division_id"], name: "index_teams_on_division_id"
   end
 
   add_foreign_key "players", "contacts"
   add_foreign_key "players", "teams"
+  add_foreign_key "teams", "divisions"
 end

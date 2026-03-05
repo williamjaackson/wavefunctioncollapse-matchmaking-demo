@@ -3,4 +3,6 @@ class Team < ApplicationRecord
 
   has_many :players
   has_many :contacts, through: :players
+
+  belongs_to :division
 end
