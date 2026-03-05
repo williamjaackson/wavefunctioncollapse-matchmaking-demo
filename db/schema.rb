@@ -10,13 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_05_035829) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_05_063850) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "contacts", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "courts", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "name", null: false
     t.datetime "updated_at", null: false
   end
 
@@ -33,15 +39,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_05_035829) do
   end
 
   create_table "pairings", force: :cascade do |t|
-    t.string "court"
+    t.bigint "court_id", null: false
     t.datetime "created_at", null: false
     t.bigint "fixture_id", null: false
     t.bigint "team_a_id", null: false
     t.bigint "team_b_id", null: false
+    t.bigint "timeslot_id", null: false
     t.datetime "updated_at", null: false
+    t.index ["court_id"], name: "index_pairings_on_court_id"
     t.index ["fixture_id"], name: "index_pairings_on_fixture_id"
     t.index ["team_a_id"], name: "index_pairings_on_team_a_id"
     t.index ["team_b_id"], name: "index_pairings_on_team_b_id"
+    t.index ["timeslot_id"], name: "index_pairings_on_timeslot_id"
   end
 
   create_table "players", force: :cascade do |t|
@@ -61,9 +70,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_05_035829) do
     t.index ["division_id"], name: "index_teams_on_division_id"
   end
 
+  create_table "timeslots", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "timeslot", precision: nil, null: false
+    t.datetime "updated_at", null: false
+  end
+
+  add_foreign_key "pairings", "courts"
   add_foreign_key "pairings", "fixtures"
   add_foreign_key "pairings", "teams", column: "team_a_id"
   add_foreign_key "pairings", "teams", column: "team_b_id"
+  add_foreign_key "pairings", "timeslots"
   add_foreign_key "players", "contacts"
   add_foreign_key "players", "teams"
   add_foreign_key "teams", "divisions"
