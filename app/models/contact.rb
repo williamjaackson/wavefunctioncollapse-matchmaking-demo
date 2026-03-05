@@ -1,3 +1,3 @@
-class Player < ApplicationRecord
+class Contact < ApplicationRecord
   validates :name, presence: true
 end
