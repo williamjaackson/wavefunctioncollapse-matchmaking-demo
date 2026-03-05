@@ -37,35 +37,9 @@ team_data = [
   { name: "Hammer Time",             division: "4B" },
 ]
 
-fake_names = [
-  "Liam Carter", "Olivia Brooks", "Noah Bennett", "Emma Sullivan",
-  "Aiden Foster", "Sophia Reed", "Jackson Hayes", "Isabella Morgan",
-  "Lucas Perry", "Mia Coleman", "Ethan Griffin", "Charlotte Rivera",
-  "Mason Powell", "Amelia Jenkins", "Logan Hughes", "Harper Russell",
-  "Caleb Simmons", "Evelyn Price", "James Butler", "Abigail Torres",
-  "Benjamin Wood", "Ella Patterson", "Elijah Ross", "Scarlett Bailey",
-  "Henry Long", "Grace Howard", "Alexander Ward", "Chloe Sanders",
-  "Sebastian Bell", "Zoey Bryant", "Jack Murphy", "Lily Ramirez",
-  "Daniel James", "Hannah Watson", "Owen Scott", "Aria Cook",
-  "Ryan Peterson", "Nora Kelly", "Nathan Evans", "Layla Stewart",
-  "David Mitchell", "Penelope Morris", "Joseph Rogers", "Riley Cooper",
-  "Samuel Richardson", "Aubrey Cox", "Andrew Green", "Brooklyn Diaz",
-  "Dylan Adams", "Leah Nelson", "Christopher Hall", "Savannah Baker",
-  "Joshua Hill", "Audrey Flores", "Wyatt Lee", "Claire Young",
-  "Gabriel King", "Bella Wright", "Julian Lopez", "Hannah Allen",
-  "Isaac Rodriguez", "Eleanor Walker", "Hunter Turner", "Ellie Phillips",
-  "Anthony Campbell", "Madison Roberts", "Jonathan Parker", "Addison White",
-  "Dominic Edwards", "Victoria Jackson", "Evan Martinez", "Hazel Thompson",
-  "Aaron Harris", "Natalie Clark", "Carson Lewis", "Stella Robinson",
-  "Levi Moore", "Aurora Taylor", "Nicholas Brown", "Paisley Wilson",
-  "Colton Anderson", "Genesis Thomas", "Jaxon Davis", "Skylar Martin",
-  "Landon Garcia", "Autumn Hernandez", "Christian Martinez", "Peyton Moore",
-  "Weston Gonzalez", "Piper White", "Brayden Smith", "Elena Johnson",
-  "Grayson Williams", "Madeline Jones", "Nolan Miller", "Lydia Davis",
-  "Cooper Wilson", "Clara Garcia", "Ezra Anderson", "Violet Taylor",
-  "Micah Thomas", "Naomi Jackson", "Roman White", "Camille Harris",
-  "Ryder Lewis", "Ruby Robinson"
-]
+["18:00", "18:40", "19:20", "20:00"].each do |timeslot|
+  Timeslot.find_or_create_by!(timeslot: timeslot)
+end
 
 team_data.each_with_index do |t, i|
   division = Division.find_or_create_by!(name: t[:division])
@@ -74,7 +48,7 @@ team_data.each_with_index do |t, i|
   end
 
   4.times do |j|
-    contact = Contact.find_or_create_by!(name: fake_names[i * 4 + j])
+    contact = Contact.find_or_create_by!(name: Faker::Name.first_name + " " + Faker::Name.last_name)
     Player.find_or_create_by!(team: team, contact: contact)
   end
 end
