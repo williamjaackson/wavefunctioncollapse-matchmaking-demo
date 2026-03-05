@@ -4,12 +4,16 @@
 <h2 class>Pairings</h2>
 <table>
 <thead>
+  <th class="border p-2">Timeslot</th>
+  <th class="border p-2">Court</th>
   <th class="border p-2">Teams</th>
   <th class="border p-2">Division</th>
 </thead>
 <tbody>
 <% @fixture.pairings.each do |pairing| %>
   <tr class="odd:bg-slate-200">
+    <td class="border p-2 text-center"><%= pairing.timeslot.time %></td>
+    <td class="border p-2 text-center"><%= pairing.court.name %></td>
     <td class="border p-2"><%= pairing.team_a.name %><br><%= pairing.team_b.name %></td>
     <td class="border p-2 text-center"><%= pairing.team_a.division.name %></td>
   </tr>

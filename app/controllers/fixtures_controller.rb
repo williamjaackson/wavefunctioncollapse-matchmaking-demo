@@ -8,7 +8,7 @@ class FixturesController < ApplicationController
   end
 
   def create
-    CreateFixtureService.create_fixture(Division.all)
+    CreateFixtureService.new(Date.today).call()
     redirect_to fixtures_path(), notice: "Created Fixture!"
   end
 end
